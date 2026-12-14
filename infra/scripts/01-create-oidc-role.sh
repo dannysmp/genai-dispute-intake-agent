@@ -27,7 +27,7 @@ source lib/common.sh
 require_profile
 require_live_credentials
 
-readonly GITHUB_REPO="dannysmp/factored-hackathon-2026-icesi-ai"
+readonly GITHUB_REPO="dannysmp/genai-dispute-intake-agent"
 # The role is only ever assumable from a workflow run on this branch (deploy is CI-triggered off
 # it), not from any branch or pull request in the repository — adding environment-gated releases
 # later can widen this to a GitHub Environment condition instead.
