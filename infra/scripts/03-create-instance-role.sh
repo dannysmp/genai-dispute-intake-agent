@@ -119,8 +119,8 @@ else
   sleep 10
 fi
 
-if aws iam get-instance-profile --instance-profile-name "${PROFILE_NAME}" \
-    --query "InstanceProfile.Roles[?RoleName=='${ROLE_NAME}']" --output text | grep -q "${ROLE_NAME}"; then
+if grep -q "${ROLE_NAME}" < <(aws iam get-instance-profile --instance-profile-name "${PROFILE_NAME}" \
+    --query "InstanceProfile.Roles[?RoleName=='${ROLE_NAME}']" --output text); then
   log "role already attached to the instance profile"
 else
   aws iam add-role-to-instance-profile --instance-profile-name "${PROFILE_NAME}" --role-name "${ROLE_NAME}"
