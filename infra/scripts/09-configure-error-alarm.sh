@@ -42,8 +42,8 @@ readonly FILTER_PATTERN='{ $.level = "error" }'
 readonly EVALUATION_PERIOD_SECONDS=300
 readonly ERROR_THRESHOLD=5
 
-if aws logs describe-log-groups --log-group-name-prefix "${LOG_GROUP}" \
-    --query "logGroups[?logGroupName=='${LOG_GROUP}']" --output text | grep -q "${LOG_GROUP}"; then
+if grep -q "${LOG_GROUP}" < <(aws logs describe-log-groups --log-group-name-prefix "${LOG_GROUP}" \
+    --query "logGroups[?logGroupName=='${LOG_GROUP}']" --output text); then
   log "log group ${LOG_GROUP} already exists"
 else
   log "creating log group ${LOG_GROUP}"
