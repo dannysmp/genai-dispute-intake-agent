@@ -45,7 +45,7 @@ medium ≤ 30 days**; exceptions are documented with the compensating controls.
 |---|---|
 | Typed secrets, fail-fast validated configuration, model allow-list | Implemented |
 | Secret scanning of history and staged changes, with a planted-key self-test | Implemented |
-| Dependency lockfile, vulnerability audit in CI, dependency update automation | Implemented for the Python backend (`pip-audit`, blocking; Dependabot, monthly); the web frontend's dependencies have neither an automated update bot nor a CI-blocking audit today |
+| Dependency lockfile, vulnerability audit in CI, dependency update automation | Implemented for the Python backend (`pip-audit`, blocking); automated update PRs are not enabled and dependencies are updated manually. The web frontend's dependencies have neither an automated update bot nor a CI-blocking audit today |
 | CI workflow hardening: read-only token, actions pinned by commit SHA, no cloud credentials | Implemented |
 | Review workflow: write scopes limited to commit statuses, labels and comments; third-party action pinned by commit SHA | Planned (scopes limited today; the action is pinned by release tag) |
 | Session authentication: short-lived signed tokens, default-deny middleware, structured re-authentication errors, sandbox login limited per client and impossible in production | Implemented |
